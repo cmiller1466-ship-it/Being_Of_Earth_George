@@ -425,18 +425,19 @@ ul {
 .brand-logo .logo-img,
 .logo-emblem,
 img.logo-emblem {
-  height: 38px !important;
-  max-height: 38px !important;
-  width: auto !important;
-  max-width: 42px !important;
-  object-fit: contain !important;
-  flex-shrink: 0 !important;
-  display: inline-block !important;
+  height: 38px;
+  max-height: 38px;
+  width: auto;
+  max-width: 42px;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: inline-block;
 }
 
 .brand-text-block {
   display: flex;
   flex-direction: column;
+  white-space: nowrap;
 }
 
 .brand-name {
@@ -450,13 +451,14 @@ img.logo-emblem {
 
 .brand-sub {
   font-family: var(--font-sans);
-  font-size: 0.675rem;
+  font-size: 0.65rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   color: var(--color-earth-ochre);
   line-height: 1.1;
   margin-top: 2px;
+  display: block !important;
 }
 
 /* --- Segmented Nav Dock (Option A) --- */
@@ -522,22 +524,80 @@ img.logo-emblem {
   transform: translateY(0);
 }
 
-@media (max-width: 1200px) {
-  .nav-links a {
-    padding: 5px 10px;
-    font-size: 0.8rem;
+/* --- Responsive Nav Dock & Brand Proportions (Zero-Collision Standard) --- */
+@media (max-width: 1360px) {
+  .brand-logo {
+    gap: 8px !important;
+  }
+  .brand-logo .logo-emblem,
+  .brand-logo img.logo-emblem {
+    height: 32px !important;
+    max-height: 32px !important;
+  }
+  .brand-name {
+    font-size: 1.125rem;
+  }
+  .brand-sub {
+    font-size: 0.575rem;
+    letter-spacing: 0.04em;
+    display: block !important;
+  }
+  .nav-pill-dock {
+    padding: 2px 4px;
+  }
+  .main-nav .nav-links {
+    gap: 2px;
+  }
+  .main-nav .nav-links a {
+    min-height: 30px;
+    padding: 4px 9px;
+    font-size: 0.775rem;
   }
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1120px) {
+  .brand-logo {
+    gap: 6px !important;
+  }
+  .brand-logo .logo-emblem,
+  .brand-logo img.logo-emblem {
+    height: 28px !important;
+    max-height: 28px !important;
+  }
+  .brand-name {
+    font-size: 1.05rem;
+  }
   .brand-sub {
-    display: none;
+    font-size: 0.525rem;
+    letter-spacing: 0.03em;
+    display: block !important;
+  }
+  .main-nav .nav-links a {
+    min-height: 28px;
+    padding: 3px 6px;
+    font-size: 0.725rem;
   }
 }
 
 @media (max-width: 992px) {
   .main-nav {
     display: none;
+  }
+  .brand-logo {
+    gap: 8px !important;
+  }
+  .brand-logo .logo-emblem,
+  .brand-logo img.logo-emblem {
+    height: 34px !important;
+    max-height: 34px !important;
+  }
+  .brand-name {
+    font-size: 1.18rem !important;
+  }
+  .brand-sub {
+    font-size: 0.6rem !important;
+    letter-spacing: 0.04em !important;
+    display: block !important;
   }
 }
 
@@ -2884,9 +2944,15 @@ summary.faq-question {
   margin-top: var(--space-8);
 }
 
-@media (min-width: 640px) {
+@media (min-width: 540px) {
   .founder-credentials-row {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .founder-credentials-row {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 
@@ -2969,4 +3035,66 @@ summary.faq-question {
   .problem-cards {
     grid-template-columns: repeat(3, 1fr);
   }
+}
+
+/* ==========================================================================
+   Section Philosophy Bridge (Revision 4 — Atmosphere A Standard)
+   ========================================================================== */
+.section-philosophy-bridge {
+  background-color: var(--color-forest-dark);
+  color: var(--color-text-light);
+  padding: var(--space-16) 0;
+  border-top: 1px solid var(--color-forest-border);
+  border-bottom: 1px solid var(--color-forest-border);
+  position: relative;
+}
+
+@media (max-width: 768px) {
+  .section-philosophy-bridge {
+    padding: var(--space-12) 0;
+  }
+}
+
+.philosophy-bridge-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.15rem, 3.8vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: #ffffff;
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-6);
+  letter-spacing: -0.01em;
+}
+
+.philosophy-bridge-body {
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--color-text-light-muted);
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.philosophy-bridge-body p {
+  margin-bottom: var(--space-4);
+}
+
+.philosophy-creed-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.75rem;
+  margin-top: var(--space-6);
+  border: 1px solid var(--color-gold-sand);
+  border-radius: var(--radius-full);
+  background: rgba(197, 155, 95, 0.1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.philosophy-creed-text {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--color-gold-light);
+  letter-spacing: 0.02em;
 }

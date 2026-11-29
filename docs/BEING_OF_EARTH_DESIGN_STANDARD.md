@@ -99,7 +99,7 @@ Every screen, page, and module in Being of Earth belongs strictly to one of two 
   6. **Feature List:** Left-aligned 580px block with 20px gold outline stroked checkmarks (`stroke-width: 2.5`), light readable text.
   7. **CTA Button:** Large full-width gold pill (`.btn-primary.btn-block.btn-xl`), height 56px, bold dark text with hover arrow.
   8. **Trust Micro-Copy:** Soft white 13px line with lock icon.
-  9. **Alumni Sub-Card:** Dashed gold box (`border: 1px dashed var(--color-gold-sand)`), WhatsApp green button + Email gold outline button. **Zero public mention of $25/mo or legacy discount pills (alumni rates are decoupled and handled 1-on-1 via private link to protect public price anchoring).**
+  9. **Alumni Pricing & Support Protocol (Revision 4 Update):** **Zero public alumni banners, zero public discount mentions, and zero WhatsApp links.** To protect new member price anchoring ($45/mo), all alumni discounts are handled 1-on-1 via private coupon codes distributed by George directly via email. All inquiries route strictly to `info@beingofearth.com`.
 
 ### B. Founder Portrait & Experience Badges
 * **Photo Frame:** Rounded corners (`16px`), warm subtle border, zero visual clutter directly over the image.
@@ -118,8 +118,8 @@ Every screen, page, and module in Being of Earth belongs strictly to one of two 
 * **Hero & Page Primary Gold Button (`.btn-primary`):**
   * `background: var(--color-gold-sand); color: var(--color-forest-dark); font-weight: 700; border-radius: 9999px;`
   * Hover: `background: #b38e4a; transform: translateY(-2px);`
-* **Alumni WhatsApp Button (`.btn-alumni-wa`):**
-  * Clean WhatsApp green (`#25d366`), dark text, pill shape.
+* **Alumni Pricing & Support Protocol (Revision 4):**
+  * Zero public alumni buttons or WhatsApp widgets on the website. Inquiries route to `info@beingofearth.com`. Private coupon codes are issued 1-on-1 via email.
 
 ### E. Header & Floating Segmented Nav Dock
 * **Dead-Center Symmetry Law:**
@@ -131,7 +131,12 @@ Every screen, page, and module in Being of Earth belongs strictly to one of two 
   * Hover Illumination: Smooth ease to `background: #ffffff; color: var(--color-forest-dark); box-shadow: 0 2px 8px rgba(14, 28, 21, 0.08); font-weight: 600;`
 * **Integrated Lead Magnet Tab:** The interactive workbook or free guide is integrated directly inside the pill dock as a first-class tab (`Workbook` / `Free Guide`), eliminating disconnected external buttons.
 * **Curated Milestones:** Strictly 6 to 7 concise section milestones (*The Problem, The 4 Pillars, Diagnostic, Workbook, Curriculum, Meet George, Stories*).
-* **Responsive Breakpoint:** `.main-nav` collapses cleanly at `<= 992px`, keeping the header uncluttered on tablets and mobile.
+* **Responsive Breakpoint & Anti-Collision Proportional Scaling:**
+  * **Zero Deletion Standard:** The brand subtitle (`Health & Movement Academy`) is preserved at all viewports.
+  * At screen widths `<= 1360px`, the emblem scales to 32px, the brand name to 1.125rem, and the subtitle to 0.575rem (with 0.04em letter-spacing), while the centered nav dock tab pills scale to `padding: 4px 9px; font-size: 0.775rem;`.
+  * At screen widths `<= 1120px`, the emblem scales to 28px, the brand name to 1.05rem, and the subtitle to 0.525rem (with 0.03em letter-spacing), while tab pills scale to `padding: 3px 6px; font-size: 0.725rem;`.
+  * This guarantees **75px to 130px of negative breathing space** between the full brand identity and the centered nav dock across split-screen and compressed desktop windows without ever hiding the text.
+  * At screen widths `<= 992px`, `.main-nav` collapses cleanly, and the logo maintains its full emblem, name, and subtitle on mobile viewports.
 
 ---
 
@@ -174,7 +179,7 @@ Before **any** commit, release, or client handoff is shipped, the following 10 i
 | :-: | :--- | :--- |
 | **1** | **Atmosphere Integrity** | Zero white cards inside Atmosphere A (Dark Forest) sections; zero dark headers on dark backgrounds. |
 | **2** | **Pricing Card Geometry** | Card uses `#14281f` with 1px gold border, 48px/32px padding, and contains all internal copy (no orphaned external headers). |
-| **3** | **Alumni Sub-Card** | Dashed gold box is present at the base of pricing with working WhatsApp and Email links; zero public mention of $25/mo or legacy pills. |
+| **3** | **Alumni & WhatsApp Privacy** | Zero public alumni banners, discount mentions, or floating WhatsApp widgets on page; all alumni inquiries routed via email to protect public price anchoring. |
 | **4** | **Photo Clearance** | No floating badges, text, or pills overlap George's face or body. |
 | **5** | **Icon Scalability** | All checkmarks are 20px stroked outline SVGs (`stroke-width: 2.5`), zero solid black/giant glyphs. |
 | **6** | **Header Layout Purity** | Header contains ZERO redundant action buttons; navigation is strictly inside the segmented pill dock; conversion is driven by the Hero section. |
