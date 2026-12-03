@@ -41,7 +41,9 @@
   --space-6: 24px;
   --space-8: 32px;
   --space-12: 48px;
+  --space-14: 56px;
   --space-16: 64px;
+  --space-20: 80px;
   --space-24: 96px;
 
   /* Earthy Color Palette (Theme 3: Warm Humanist Heritage) */
@@ -725,6 +727,43 @@ img.logo-emblem {
    -------------------------------------------------------------------------- */
 .section-problem {
   background-color: var(--color-linen-bg);
+}
+
+.section-mission {
+  background-color: var(--color-linen-surface);
+  border-top: 1px solid var(--color-linen-border);
+  border-bottom: 1px solid var(--color-linen-border);
+  padding: var(--space-20) 0;
+}
+
+.section-mission .section-header {
+  margin-bottom: var(--space-8);
+}
+
+.mission-copy {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: var(--color-text-secondary);
+}
+
+.mission-copy p + p {
+  margin-top: var(--space-6);
+}
+
+.mission-copy .mission-emphasis {
+  color: var(--color-moss-deep);
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  line-height: 1.35;
+}
+
+@media (max-width: 768px) {
+  .section-mission {
+    padding: var(--space-16) 0;
+  }
 }
 
 .problem-card {
