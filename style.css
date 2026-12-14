@@ -2526,6 +2526,13 @@ img.footer-logo-emblem {
 
 .testimonial-card {
   padding: var(--space-8);
+  transition: var(--transition-smooth);
+}
+
+.testimonial-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-medium);
+  border-color: var(--color-moss-green);
 }
 
 .curriculum-card {
@@ -2632,12 +2639,12 @@ img.footer-logo-emblem {
 /* --- Section Pillars Spacing --- */
 .section-pillars {
   background-color: var(--color-linen-surface);
-  padding: var(--space-20) 0;
+  padding: var(--space-24) 0;
 }
 
 @media (max-width: 768px) {
   .section-pillars {
-    padding: var(--space-14) 0;
+    padding: var(--space-16) 0;
   }
 }
 
