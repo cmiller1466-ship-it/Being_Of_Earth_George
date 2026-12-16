@@ -73,39 +73,20 @@
       margin: 0;
     }
 
-    .participation-photo,
-    .membership-photo {
+    .participation-photo {
       overflow: hidden;
       border-radius: var(--radius-card);
-    }
-
-    .participation-photo {
       aspect-ratio: 4 / 5;
       max-height: 580px;
       border: 1px solid rgba(197, 155, 95, 0.35);
     }
 
-    .participation-photo img,
-    .membership-photo img {
+    .participation-photo img {
       display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
-    }
-
-    .participation-photo img {
       object-position: center 57%;
-    }
-
-    .membership-photo {
-      aspect-ratio: 2 / 1;
-      margin: 0 0 var(--space-12);
-      border: 1px solid var(--color-linen-border);
-      box-shadow: var(--shadow-subtle);
-    }
-
-    .membership-photo img {
-      object-position: center 30%;
     }
 
     .curriculum-image {
@@ -118,52 +99,77 @@
       margin-bottom: var(--space-6);
     }
 
-    .image-options input {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      opacity: 0;
+    .curriculum-grid {
+      align-items: start;
     }
 
-    .image-options .option-image {
+    .curriculum-intro {
+      margin-bottom: var(--space-4);
+    }
+
+    .curriculum-details {
+      margin-top: var(--space-4);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--color-linen-border);
+    }
+
+    .curriculum-details[hidden] {
       display: none;
     }
 
-    #movement-option-1:checked ~ .option-images .option-image-1,
-    #movement-option-2:checked ~ .option-images .option-image-2 {
-      display: block;
+    .curriculum-details p:last-child {
+      margin-bottom: 0;
     }
 
-    .option-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
+    .curriculum-toggle {
+      display: inline-flex;
       align-items: center;
-      margin: calc(-1 * var(--space-4)) 0 var(--space-6);
-      font-size: 0.875rem;
-    }
-
-    .option-controls label {
-      cursor: pointer;
-      padding: 0.4rem 0.8rem;
-      border: 1px solid var(--color-moss-deep);
+      justify-content: center;
+      margin-top: var(--space-4);
+      padding: 0.55rem 1.2rem;
+      min-height: 44px;
+      background: transparent;
+      border: 1.5px solid var(--color-moss-deep);
       border-radius: 999px;
       color: var(--color-moss-deep);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
       font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition-smooth);
     }
 
-    .option-controls span {
-      flex-basis: 100%;
-    }
-
-    #movement-option-1:checked ~ .option-controls label[for="movement-option-1"],
-    #movement-option-2:checked ~ .option-controls label[for="movement-option-2"] {
+    .curriculum-toggle:hover {
       background: var(--color-moss-deep);
-      color: #fff;
+      color: #ffffff;
     }
 
-    #movement-option-1:focus-visible ~ .option-controls label[for="movement-option-1"],
-    #movement-option-2:focus-visible ~ .option-controls label[for="movement-option-2"] {
+    .curriculum-toggle:focus-visible {
+      outline: 3px solid #8c6328;
+      outline-offset: 3px;
+    }
+
+    .btn-assessment {
+      background-color: var(--color-moss-deep, #2a523e);
+      color: #ffffff;
+      border: 2px solid var(--color-moss-deep, #2a523e);
+      border-radius: 10px;
+      padding: 0.95rem 2rem;
+      min-height: 52px;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(42, 82, 62, 0.22);
+      transition: var(--transition-smooth);
+    }
+
+    .btn-assessment:hover {
+      background-color: var(--color-forest-dark, #1c3a2b);
+      border-color: var(--color-forest-dark, #1c3a2b);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(28, 58, 43, 0.28);
+    }
+
+    .btn-assessment:focus-visible {
       outline: 3px solid #8c6328;
       outline-offset: 3px;
     }
@@ -185,11 +191,6 @@
       .participation-photo {
         aspect-ratio: 4 / 3;
         max-height: 400px;
-      }
-
-      .membership-photo {
-        aspect-ratio: 4 / 3;
-        margin-bottom: var(--space-8);
       }
     }
   </style>
@@ -222,7 +223,7 @@
       },
       {
         "@type": "Course",
-        "name": "Being of Earth Academy & Movement Fundamentals",
+        "name": "Being of Earth platform & Movement Fundamentals",
         "description": "A comprehensive health education system guided by the Four Pillars of Health: Movement & Exercise, Nutrition & Nourishment, Mindset & Emotional Well-Being, and Rest & Recovery.",
         "provider": {
           "@id": "https://www.beingofearth.com/#organization"
@@ -276,7 +277,7 @@
         <img src="assets/icons/being-of-earth-emblem.png" alt="Being of Earth Emblem" class="logo-emblem" width="38" height="40">
         <div class="brand-text-block">
           <span class="brand-name">Being of Earth</span>
-          <span class="brand-sub">Health &amp; Movement Academy</span>
+          <span class="brand-sub">Health &amp; Movement Platform</span>
         </div>
       </a>
 
@@ -436,6 +437,35 @@
     </div>
   </section>
 
+  <!-- Section 4B: The Philosophy of Participation -->
+  <section class="section-philosophy-bridge" id="participation">
+    <div class="container participation-layout">
+      <div class="participation-copy reveal">
+        <span class="section-tag light-tag">THE BEING OF EARTH PHILOSOPHY</span>
+
+        <h2 class="philosophy-bridge-title">
+          Health Is About Participating in Life
+        </h2>
+
+        <div class="philosophy-bridge-body">
+          <p>
+            Your health influences far more than how you feel. It shapes what you can do, where you can go, the people you can connect with, and the experiences you can enjoy.
+          </p>
+          <p>
+            At Being of Earth, we believe that caring for your body and mind is about preserving your ability to express yourself, pursue your passions, support the people you love, and remain an active participant in life.
+          </p>
+
+          <div class="philosophy-creed-pill">
+            <span class="philosophy-creed-text">Live fully. Stay capable. Be part of life.</span>
+          </div>
+        </div>
+      </div>
+      <div class="participation-photo reveal">
+        <img src="assets/images/outdoor-jogging-fitness.jpg" alt="George jogging along a leafy outdoor path" loading="lazy">
+      </div>
+    </div>
+  </section>
+
   <!-- Section 4: The Four Pillars of Health -->
   <section class="section section-pillars" id="methodology">
     <div class="container">
@@ -532,35 +562,6 @@
     </div>
   </section>
 
-  <!-- Section 4B: The Philosophy of Participation -->
-  <section class="section-philosophy-bridge" id="participation">
-    <div class="container participation-layout">
-      <div class="participation-copy reveal">
-        <span class="section-tag light-tag">THE BEING OF EARTH PHILOSOPHY</span>
-
-        <h2 class="philosophy-bridge-title">
-          Health Is About Participating in Life
-        </h2>
-
-        <div class="philosophy-bridge-body">
-          <p>
-            Your health influences far more than how you feel. It shapes what you can do, where you can go, the people you can connect with, and the experiences you can enjoy.
-          </p>
-          <p>
-            At Being of Earth, we believe that caring for your body and mind is about preserving your ability to express yourself, pursue your passions, support the people you love, and remain an active participant in life.
-          </p>
-
-          <div class="philosophy-creed-pill">
-            <span class="philosophy-creed-text">Live fully. Stay capable. Be part of life.</span>
-          </div>
-        </div>
-      </div>
-      <div class="participation-photo reveal">
-        <img src="assets/images/outdoor-jogging-fitness.jpg" alt="George jogging along a leafy outdoor path" loading="lazy">
-      </div>
-    </div>
-  </section>
-
   <!-- Section 5: Four Pillars Health Assessment -->
   <section class="section section-diagnostic" id="assessment">
     <div class="container max-w-narrow">
@@ -572,7 +573,7 @@
         <p class="section-subtitle" style="max-width: 720px; margin: 0 auto var(--space-8) auto; line-height: 1.65;">
           It&rsquo;s not a diagnosis or a substitute for a comprehensive assessment. It&rsquo;s a starting point for greater self-awareness.
         </p>
-        <a href="https://api.leadconnectorhq.com/widget/quiz/s8imMPPocBBWzTjg8NN5?notrack=true" class="btn btn-secondary btn-lg" target="_blank" rel="noopener noreferrer">
+        <a href="https://api.leadconnectorhq.com/widget/quiz/s8imMPPocBBWzTjg8NN5?notrack=true" class="btn btn-assessment btn-lg" target="_blank" rel="noopener noreferrer">
           <span>Explore Your Four Pillars of Health</span>
         </a>
       </div>
@@ -641,7 +642,7 @@
     </div>
   </section>
 
-  <!-- Section 7: The Membership (Curriculum & Academy Ecosystem) -->
+  <!-- Section 7: The Membership (Curriculum & Platform Ecosystem) -->
   <section class="section section-curriculum" id="curriculum">
     <div class="container">
       <div class="section-header text-center">
@@ -655,99 +656,101 @@
         </p>
       </div>
 
-      <div class="membership-photo reveal">
-        <img src="assets/images/sports-rehabilitation-stretching.jpg" alt="George guiding a client through a movement exercise" loading="lazy">
-      </div>
-
       <div class="curriculum-grid">
         <div class="curriculum-card reveal">
-          <div class="card-icon-wrap">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-          </div>
           <img class="curriculum-image" src="assets/images/membership-blueprint.png" alt="The Blueprint: Your Personalized Guide to Healing" loading="lazy">
           <h3>The Being of Earth Blueprint</h3>
-          <p>
-            The foundation of your Being of Earth journey, this course teaches you to think like a health coach—not simply follow instructions. Through guided self-assessments across movement, nutrition, mindset, and recovery, you&rsquo;ll learn to ask the right questions, recognize what your body needs, and make informed decisions about your health.
+          <p class="curriculum-intro">
+            Build your foundation with guided self-assessments across all Four Pillars and learn to think like your own health coach.
           </p>
-          <p>
-            More than a starting point, the Blueprint gives you the tools to navigate our entire learning library with purpose and build a personalized roadmap for lifelong health and well-being.
-          </p>
+          <div class="curriculum-details" id="curriculum-details-1" hidden>
+            <p>
+              The foundation of your Being of Earth journey, this course teaches you to think like a health coach—not simply follow instructions. Through guided self-assessments across movement, nutrition, mindset, and recovery, you&rsquo;ll learn to ask the right questions, recognize what your body needs, and make informed decisions about your health.
+            </p>
+            <p>
+              More than a starting point, the Blueprint gives you the tools to navigate our entire learning library with purpose and build a personalized roadmap for lifelong health and well-being.
+            </p>
+          </div>
+          <button type="button" class="curriculum-toggle" aria-expanded="false" aria-controls="curriculum-details-1">Learn More</button>
         </div>
 
         <div class="curriculum-card reveal reveal-delay-1">
-          <div class="card-icon-wrap">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></svg>
-          </div>
-          <div class="image-options" role="group" aria-label="Specialized movement program image options">
-            <input type="radio" name="movement-image" id="movement-option-1" checked>
-            <input type="radio" name="movement-image" id="movement-option-2">
-            <div class="option-images">
-              <img class="curriculum-image option-image option-image-1" src="assets/images/membership-movement-1.png" alt="Assess and Stretch course showing a kneeling quad stretch lesson" loading="lazy">
-              <img class="curriculum-image option-image option-image-2" src="assets/images/membership-movement-2.png" alt="Master Your Core course showing a stability ball exercise" loading="lazy">
-            </div>
-            <div class="option-controls">
-              <span>Compare images:</span>
-              <label for="movement-option-1">Option 1</label>
-              <label for="movement-option-2">Option 2</label>
-            </div>
-          </div>
+          <img class="curriculum-image" src="assets/images/membership-movement-1.png" alt="Assess and Stretch course showing a kneeling quad stretch lesson" loading="lazy">
           <h3>Specialized Movement Programs</h3>
-          <p>
-            No two bodies are exactly alike, so why should everyone follow the same exercise routine? <strong>If you&rsquo;re not assessing, you&rsquo;re guessing.</strong>
+          <p class="curriculum-intro">
+            Explore targeted masterclasses with practical self-assessments to build a movement routine tailored to your body.
           </p>
-          <p>
-            Through George&rsquo;s specialized masterclasses—Assess and Stretch, Master Your Core, Mastering Mobility, and Self-Massage Mastery—you&rsquo;ll learn practical self-assessment techniques and targeted movement strategies. Discover how to better understand your body&rsquo;s unique needs and build a personalized movement routine that supports your mobility, strength, and performance goals.
-          </p>
+          <div class="curriculum-details" id="curriculum-details-2" hidden>
+            <p>
+              No two bodies are exactly alike, so why should everyone follow the same exercise routine? <strong>If you&rsquo;re not assessing, you&rsquo;re guessing.</strong>
+            </p>
+            <p>
+              Through George&rsquo;s specialized masterclasses—Assess and Stretch, Master Your Core, Mastering Mobility, and Self-Massage Mastery—you&rsquo;ll learn practical self-assessment techniques and targeted movement strategies. Discover how to better understand your body&rsquo;s unique needs and build a personalized movement routine that supports your mobility, strength, and performance goals.
+            </p>
+          </div>
+          <button type="button" class="curriculum-toggle" aria-expanded="false" aria-controls="curriculum-details-2">Learn More</button>
         </div>
 
         <div class="curriculum-card reveal reveal-delay-2">
-          <div class="card-icon-wrap">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          </div>
           <img class="curriculum-image" src="assets/images/membership-assessments.png" alt="Check-in: The Pancreas, with a health assessment chart" loading="lazy">
           <h3>Practical Tools & Self-Assessments</h3>
-          <p>
-            Your body is constantly communicating, but do you know what to look for? Through guided self-assessments across all Four Pillars of Health, you&rsquo;ll learn to recognize patterns in your movement, digestion, recovery, and mindset that may be affecting how you feel and function.
+          <p class="curriculum-intro">
+            Through guided self-assessments across movement, digestion, recovery, and mindset, you&rsquo;ll learn to better interpret what your body is communicating and identify practical actions you can take to support your body&rsquo;s natural healing processes.
           </p>
-          <p>
-            Discover areas that need attention, gain greater awareness of your body&rsquo;s signals, and make more informed decisions to support your long-term health and well-being.
-          </p>
+          <div class="curriculum-details" id="curriculum-details-3" hidden>
+            <p>
+              Your body is constantly communicating, but do you know what to look for? Through guided self-assessments across all Four Pillars of Health, you&rsquo;ll learn to recognize patterns in your movement, digestion, recovery, and mindset that may be affecting how you feel and function.
+            </p>
+            <p>
+              Discover areas that need attention, gain greater awareness of your body&rsquo;s signals, and make more informed decisions to support your long-term health and well-being.
+            </p>
+          </div>
+          <button type="button" class="curriculum-toggle" aria-expanded="false" aria-controls="curriculum-details-3">Learn More</button>
         </div>
 
         <div class="curriculum-card reveal">
-          <div class="card-icon-wrap">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.934a.5.5 0 0 0-.777-.416L16 11"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>
-          </div>
           <img class="curriculum-image" src="assets/images/membership-coaching.png" alt="Kiklo Coaching Circle: weekly live coaching with George" loading="lazy">
           <h3>Weekly Live Practices & Coaching</h3>
-          <p>
-            Being of Earth goes beyond education by helping you turn knowledge into action. Each week, members have access to <strong>five optional live sessions</strong>: a <strong>Lifestyle &amp; Nutrition Q&amp;A</strong>, <strong>two morning movement practices</strong>, and <strong>two Mindful Movement &amp; Breathwork sessions</strong> inspired by practices such as Qigong, Tai Chi, and yoga.
+          <p class="curriculum-intro">
+            Join five optional live sessions each week&mdash;including Q&amp;A, morning movement, and mindful breathwork&mdash;whenever it fits your schedule.
           </p>
-          <p>
-            Join whenever it suits your schedule. These sessions help you put what you learn into practice.
-          </p>
+          <div class="curriculum-details" id="curriculum-details-4" hidden>
+            <p>
+              Being of Earth goes beyond education by helping you turn knowledge into action. Each week, members have access to <strong>five optional live sessions</strong>: a <strong>Lifestyle &amp; Nutrition Q&amp;A</strong>, <strong>two morning movement practices</strong>, and <strong>two Mindful Movement &amp; Breathwork sessions</strong> inspired by practices such as Qigong, Tai Chi, and yoga.
+            </p>
+            <p>
+              Join whenever it suits your schedule. These sessions help you put what you learn into practice.
+            </p>
+          </div>
+          <button type="button" class="curriculum-toggle" aria-expanded="false" aria-controls="curriculum-details-4">Learn More</button>
         </div>
 
         <div class="curriculum-card reveal reveal-delay-1">
-          <div class="card-icon-wrap">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </div>
           <img class="curriculum-image" src="assets/images/membership-kiklo.png" alt="A group of people sharing a meal and conversation" loading="lazy">
           <h3>A Supportive Community: The Kiklo</h3>
-          <p>
-            Inspired by the Greek word for circle, the Kiklo represents a community of people connected by a shared interest in health, movement, and personal growth. It&rsquo;s a welcoming space to exchange experiences, ask questions, celebrate progress, and support one another in building healthier, more intentional lives.
+          <p class="curriculum-intro">
+            Connect with a welcoming circle of members sharing experiences, asking questions, and supporting one another&rsquo;s growth.
           </p>
+          <div class="curriculum-details" id="curriculum-details-5" hidden>
+            <p>
+              Inspired by the Greek word for circle, the Kiklo represents a community of people connected by a shared interest in health, movement, and personal growth. It&rsquo;s a welcoming space to exchange experiences, ask questions, celebrate progress, and support one another in building healthier, more intentional lives.
+            </p>
+          </div>
+          <button type="button" class="curriculum-toggle" aria-expanded="false" aria-controls="curriculum-details-5">Learn More</button>
         </div>
 
         <div class="curriculum-card reveal reveal-delay-2">
-          <div class="card-icon-wrap">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
-          </div>
           <img class="curriculum-image" src="assets/images/membership-anywhere.jpg" alt="A person following an exercise on a tablet at home" loading="lazy">
           <h3>Learn Anytime, Anywhere</h3>
-          <p>
-            Explore courses, guided practices, and self-assessment tools at your own pace, from any device. Whether you&rsquo;re at home, traveling, or on the go, Being of Earth gives you the freedom to learn on your schedule while staying connected to the live practices and supportive community of the Kiklo.
+          <p class="curriculum-intro">
+            Access courses, guided practices, and self-assessment tools at your own pace from any device, wherever life takes you.
           </p>
+          <div class="curriculum-details" id="curriculum-details-6" hidden>
+            <p>
+              Explore courses, guided practices, and self-assessment tools at your own pace, from any device. Whether you&rsquo;re at home, traveling, or on the go, Being of Earth gives you the freedom to learn on your schedule while staying connected to the live practices and supportive community of the Kiklo.
+            </p>
+          </div>
+          <button type="button" class="curriculum-toggle" aria-expanded="false" aria-controls="curriculum-details-6">Learn More</button>
         </div>
       </div>
     </div>
@@ -836,7 +839,7 @@
     <div class="container">
       <div class="pricing-card-wrapper">
         <div class="pricing-card reveal">
-          <h2>Join the Being of Earth Academy</h2>
+          <h2>Join the Being of Earth Platform</h2>
           <p class="pricing-lead">Understand your body, take charge of your health, and learn to coach yourself for life.</p>
 
           <div class="price-display">
@@ -889,7 +892,7 @@
       <div class="section-header text-center">
         <span class="section-tag">COMMON QUESTIONS</span>
         <h2 class="section-title">Frequently Asked Questions</h2>
-        <p class="section-subtitle">Everything you need to know about the Being of Earth Academy, the Blueprint, and your membership.</p>
+        <p class="section-subtitle">Everything you need to know about the Being of Earth platform, the Blueprint, and your membership.</p>
       </div>
 
       <div class="faq-accordion">
@@ -907,12 +910,18 @@
 
         <details class="faq-item reveal">
           <summary class="faq-question">
-            <span>What is the difference between the Movement Fundamentals Workbook and the Full Academy?</span>
+            <span>What is the difference between the Movement Fundamentals Workbook and the Being of Earth platform?</span>
             <svg class="faq-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px !important; height: 20px !important; min-width: 20px !important; max-width: 20px !important; flex-shrink: 0;"><polyline points="6 9 12 15 18 9"/></svg>
           </summary>
           <div class="faq-answer">
             <p>
-              The <strong>Movement Fundamentals Workbook</strong> is a free 40-page interactive guide introducing George's 5-phase movement framework, daily check-ins, and 7-day experiment. The <strong>Being of Earth Academy</strong> is our comprehensive digital university and membership. It contains full video courses (Assess & Stretch, Master Your Core, Master Your Mind), five optional weekly live sessions, and our private member community.
+              The Movement Fundamentals Workbook introduces you to the key concepts and theory behind our approach to movement, including how and why we structure our 5-Phase Movement Session. It&rsquo;s a starting point for understanding the principles that guide more intentional, effective movement.
+            </p>
+            <p>
+              The Being of Earth platform is our comprehensive educational program, designed to empower you to take greater control of your own health and fitness. It brings together full video courses, five optional live sessions each week, and our private member community, the Kiklo, where you can connect, learn, and grow alongside others.
+            </p>
+            <p>
+              The workbook introduces the approach. The Being of Earth platform gives you the resources, guidance, and community to put those principles into practice and continue learning over time.
             </p>
           </div>
         </details>
@@ -924,7 +933,22 @@
           </summary>
           <div class="faq-answer">
             <p>
-              Yes. In fact, Being of Earth was built specifically for adults whose bodies have felt battered by high-impact gym routines. George’s background in kinesiology emphasizes joint decompression, antagonist muscle balance, and rotational stability. You will learn how to test your mobility first and work within your body's safe thresholds.
+              Being of Earth is designed with people in mind who have experienced ongoing physical challenges, including chronic pain, arthritis, joint stiffness, recurring discomfort, and previous injuries.
+            </p>
+            <p>
+              For many people recovering from an injury, there&rsquo;s a difficult period between completing physiotherapy and feeling ready to return to normal exercise or training. Even after the initial injury has healed, their body may not feel quite right. Lingering movement limitations or compensation patterns can sometimes make it difficult to regain confidence in their physical abilities.
+            </p>
+            <p>
+              Our program is designed to help you explore these movement patterns, better understand how your body functions, and gradually work toward improving mobility, coordination, strength, and confidence through guided education and movement.
+            </p>
+            <p>
+              We always recommend getting clearance from your doctor or qualified healthcare professional before beginning the program, particularly if you have an injury or ongoing medical condition.
+            </p>
+            <p>
+              If you&rsquo;ve been cleared to begin light, independent exercise, Being of Earth may be a valuable next step in helping you reconnect with your body and work toward returning to the activities you enjoy.
+            </p>
+            <p>
+              Being of Earth is an educational movement program and does not replace medical care or individualized rehabilitation.
             </p>
           </div>
         </details>
@@ -936,10 +960,25 @@
           </summary>
           <div class="faq-answer">
             <p>
-              Being of Earth is designed to fit into your lifestyle. Most movement practices take between 15 and 45 minutes, depending on the session and your individual needs. Educational courses and self-assessments can be explored at your own pace.
+              Being of Earth is designed to fit into your life, allowing you to learn and progress at your own pace.
             </p>
             <p>
-              Our weekly live sessions are optional, allowing you to participate whenever your schedule permits. The goal is to build sustainable habits, not add unnecessary pressure to your day.
+              When it comes to movement, our philosophy is less is more. In the beginning, your sessions will generally be shorter as you take time to understand your body, explore your movement patterns, and develop greater awareness. There&rsquo;s no need to rush.
+            </p>
+            <p>
+              As your understanding, confidence, and physical capacity develop, your sessions can gradually become longer or more challenging. However, your personal movement sessions are designed to last between 15 and 45 minutes, never longer than 45 minutes.
+            </p>
+            <p>
+              One reason we favor this approach is to avoid unnecessarily prolonged physical stress, particularly during more intense training. Intense exercise can increase cortisol, a hormone involved in the body&rsquo;s stress response. Rather than extending workouts simply for the sake of doing more, we encourage focused, purposeful sessions that balance physical challenge with adequate recovery.
+            </p>
+            <p>
+              When it comes to our educational video courses, there&rsquo;s no time limit. You&rsquo;re welcome to explore the material as deeply as you like, revisit lessons, and progress at whatever pace works best for you.
+            </p>
+            <p>
+              Our five weekly live sessions are also optional, so you can choose which ones fit your schedule and interests.
+            </p>
+            <p>
+              The goal is to build a sustainable relationship with movement and learning that supports your health over the long term.
             </p>
           </div>
         </details>
@@ -951,7 +990,19 @@
           </summary>
           <div class="faq-answer">
             <p>
-              When you enroll, you receive immediate 100% free access to all courses, assessments, live coaching, and the community for 14 days. If it's not the right fit, you can cancel anytime.
+              When you enroll, you&rsquo;ll receive immediate access to the Being of Earth platform with a 14-day free trial.
+            </p>
+            <p>
+              During your trial, you can begin exploring our educational courses, guided assessments, optional live sessions, and private Kiklo community.
+            </p>
+            <p>
+              Our courses follow a structured learning pathway. Some programs have prerequisites, meaning you&rsquo;ll need to complete certain foundational courses before progressing to more advanced material. This approach helps you build your knowledge and physical abilities progressively, rather than rushing ahead.
+            </p>
+            <p>
+              If you decide Being of Earth isn&rsquo;t the right fit, you can cancel your membership during the trial.
+            </p>
+            <p>
+              After the 14-day trial, your membership will automatically continue at the current monthly subscription rate unless you cancel before the trial ends.
             </p>
           </div>
         </details>
@@ -982,7 +1033,7 @@
           <img src="assets/icons/being-of-earth-emblem.png" alt="Being of Earth Emblem" class="footer-logo-emblem" width="42" height="44" style="height: 42px !important; max-height: 42px !important; width: auto !important; max-width: 48px !important; object-fit: contain; flex-shrink: 0; display: inline-block;">
           <div class="footer-brand-text" style="display: flex; flex-direction: column;">
             <span class="footer-brand-name" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.35rem; font-weight: 700; color: #c59b5f; line-height: 1.15;">Being of Earth</span>
-            <span class="footer-brand-sub" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.675rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #f4ebd9; opacity: 0.75; line-height: 1.1; margin-top: 2px;">Health & Movement Academy</span>
+            <span class="footer-brand-sub" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.675rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #f4ebd9; opacity: 0.75; line-height: 1.1; margin-top: 2px;">Health &amp; Movement Platform</span>
           </div>
         </a>
         <p class="footer-mission" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.9rem; line-height: 1.6; color: #a3baa0; max-width: 360px;">
@@ -1060,15 +1111,45 @@
               entry.target.classList.add('is-visible');
               obs.unobserve(entry.target);
             }
-          });
+            document.querySelectorAll('.curriculum-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const details = document.getElementById(btn.getAttribute('aria-controls'));
+          if (!details) return;
+          const isExpanded = details.hidden;
+          details.hidden = !isExpanded;
+          btn.setAttribute('aria-expanded', String(isExpanded));
+          btn.textContent = isExpanded ? 'Show Less' : 'Learn More';
+        });
+      });
+    });
         }, {
           threshold: 0.08,
           rootMargin: '0px 0px 50px 0px'
+          document.querySelectorAll('.curriculum-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const details = document.getElementById(btn.getAttribute('aria-controls'));
+          if (!details) return;
+          const isExpanded = details.hidden;
+          details.hidden = !isExpanded;
+          btn.setAttribute('aria-expanded', String(isExpanded));
+          btn.textContent = isExpanded ? 'Show Less' : 'Learn More';
         });
+      });
+    });
         reveals.forEach(el => observer.observe(el));
       } else {
         reveals.forEach(el => el.classList.add('is-visible'));
       }
+      document.querySelectorAll('.curriculum-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const details = document.getElementById(btn.getAttribute('aria-controls'));
+          if (!details) return;
+          const isExpanded = details.hidden;
+          details.hidden = !isExpanded;
+          btn.setAttribute('aria-expanded', String(isExpanded));
+          btn.textContent = isExpanded ? 'Show Less' : 'Learn More';
+        });
+      });
     });
   </script>
 </body>
