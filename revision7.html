@@ -1111,35 +1111,16 @@
               entry.target.classList.add('is-visible');
               obs.unobserve(entry.target);
             }
-            document.querySelectorAll('.curriculum-toggle').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const details = document.getElementById(btn.getAttribute('aria-controls'));
-          if (!details) return;
-          const isExpanded = details.hidden;
-          details.hidden = !isExpanded;
-          btn.setAttribute('aria-expanded', String(isExpanded));
-          btn.textContent = isExpanded ? 'Show Less' : 'Learn More';
-        });
-      });
-    });
+          });
         }, {
           threshold: 0.08,
           rootMargin: '0px 0px 50px 0px'
-          document.querySelectorAll('.curriculum-toggle').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const details = document.getElementById(btn.getAttribute('aria-controls'));
-          if (!details) return;
-          const isExpanded = details.hidden;
-          details.hidden = !isExpanded;
-          btn.setAttribute('aria-expanded', String(isExpanded));
-          btn.textContent = isExpanded ? 'Show Less' : 'Learn More';
         });
-      });
-    });
         reveals.forEach(el => observer.observe(el));
       } else {
         reveals.forEach(el => el.classList.add('is-visible'));
       }
+
       document.querySelectorAll('.curriculum-toggle').forEach(btn => {
         btn.addEventListener('click', () => {
           const details = document.getElementById(btn.getAttribute('aria-controls'));
